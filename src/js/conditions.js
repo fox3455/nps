@@ -12,16 +12,6 @@ function setPageMeta(info) {
   disclaimer.textContent = info.fullName;
 }
 
-function setupNavToggle() {
-  const navToggle = document.getElementById("global-nav-toggle");
-  const globalNav = document.getElementById("global-nav");
-
-  navToggle.addEventListener("click", () => {
-    const isOpen = globalNav.classList.toggle("show");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-}
-
 function setParkIntro(data) {
   const parkInfoContainer = document.querySelector(".intro");
   parkInfoContainer.innerHTML = `
@@ -75,7 +65,6 @@ async function init() {
   const links = getInfoLinks(parkData);
 
   setPageMeta(parkData);
-  setupNavToggle();
   setHeaderFooter(parkData);
   setParkIntro(parkData);
   setAlerts(alerts);
