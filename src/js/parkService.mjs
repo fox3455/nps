@@ -37,6 +37,13 @@ export async function getParkVisitors() {
   return visitorsData.data;
 }
 
+// "id" is not listed in the NPS docs for this endpoint, but it works and is
+// the only field that uniquely identifies a visitor center.
+export async function getParkVisitorCenterDetails(id) {
+  const visitorCenterData = await getJson(`visitorcenters?id=${id}`);
+  return visitorCenterData.data[0];
+}
+
 function parkInfoLinks() {
   const info = [
   {
