@@ -59,7 +59,7 @@ function parkInfoLinks() {
   },
   {
     name: "Visitor Centers &#x203A;",
-    link: "visitor_centers.html",
+    link: "conditions.html#visitors",
     description: "Learn about the visitor centers in the park."
   }
 ];

@@ -32,12 +32,16 @@ function setAlerts(alerts) {
 function setVisitors(visitors) {
   const visitorsContainer = document.querySelector("#visitors");
   if (visitors.length > 0) {
+    // arriving from the home page "Visitor Centers" card opens the list
+    const fromCard = window.location.hash === "#visitors";
     visitorsContainer.innerHTML = `
     <h2>Visitor Services</h2>
-    <details class="visitor-center">
+    <details class="visitor-center"${fromCard ? " open" : ""}>
     <summary>Visitor Centers</summary>
     <ul>${visitors.map(parkVisitorCenterTemplate).join("")}</ul>
     </details>`;
+    // the section is filled in after the page loads, so scroll to it ourselves
+    if (fromCard) visitorsContainer.scrollIntoView();
   } else {
     visitorsContainer.innerHTML = "<p>No current visitor centers.</p>";
   }
